@@ -1,65 +1,391 @@
-import Image from "next/image";
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, Github, Linkedin, Mail, Download, ExternalLink } from "lucide-react";
+
+interface Project {
+  title: string;
+  description: string;
+  technologies: string[];
+  github?: string;
+  link?: string;
+}
+
+interface Experience {
+  title: string;
+  company: string;
+  period: string;
+  responsibilities: string[];
+}
+
+const projects: Project[] = [
+  {
+    title: "Trackget",
+    description: "Budgeting web application with Flask backend and SQLite database, deployed on PythonAnywhere. Focus on backend logic, RESTful APIs, and efficient data handling.",
+    technologies: ["Flask", "Python", "SQLite", "PythonAnywhere"],
+    github: "#",
+    link: "#",
+  },
+  {
+    title: "Stockie",
+    description: "Stock analysis web application built as a group project using Python and Streamlit. Contributed daily returns calculations, data validation, and debugging of chart visualizations.",
+    technologies: ["Python", "Streamlit", "Pandas", "NumPy"],
+    github: "#",
+  },
+];
+
+const experiences: Experience[] = [
+  {
+    title: "Freight Forwarding Intern",
+    company: "QuickFlo",
+    period: "2023",
+    responsibilities: [
+      "Managed inventory tracking systems and logistics data",
+      "Automated Excel-based workflows to improve operational efficiency",
+      "Maintained documentation and process records",
+    ],
+  },
+  {
+    title: "Production Technician",
+    company: "Lincstech Circuit Singapore",
+    period: "2022",
+    responsibilities: [
+      "Ensured strict process adherence and quality control standards",
+      "Performed quality checks on electronic components",
+      "Collaborated with team members on production workflows",
+    ],
+  },
+];
+
+const skillCategories = [
+  {
+    category: "Languages",
+    skills: ["Python", "SQL", "Java (learning)"],
+  },
+  {
+    category: "Backend",
+    skills: ["Flask", "APIs", "Relational Databases"],
+  },
+  {
+    category: "Data",
+    skills: ["Pandas", "NumPy", "ETL Concepts"],
+  },
+  {
+    category: "Tools",
+    skills: ["Git", "Linux Basics"],
+  },
+];
+
+// Simple scroll animation hook
+function useScrollAnimation() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, []);
+
+  return [ref, isVisible] as const;
+}
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutRef, aboutVisible] = useScrollAnimation();
+  const [projectsRef, projectsVisible] = useScrollAnimation();
+  const [skillsRef, skillsVisible] = useScrollAnimation();
+  const [experienceRef, experienceVisible] = useScrollAnimation();
+  const [contactRef, contactVisible] = useScrollAnimation();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-50">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-white/95 dark:bg-neutral-950/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-800 z-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <a href="#" className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">
+              Daniel Tay
+            </a>
+            <div className="hidden md:flex space-x-8">
+              <a href="#about" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors">
+                About
+              </a>
+              <a href="#projects" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors">
+                Projects
+              </a>
+              <a href="#skills" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors">
+                Skills
+              </a>
+              <a href="#experience" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors">
+                Experience
+              </a>
+              <a href="#contact" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors">
+                Contact
+              </a>
+            </div>
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden text-neutral-600 dark:text-neutral-400"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+          {mobileMenuOpen && (
+            <div className="md:hidden py-4 space-y-3 border-t border-neutral-200 dark:border-neutral-800">
+              <a
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+              >
+                About
+              </a>
+              <a
+                href="#projects"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+              >
+                Projects
+              </a>
+              <a
+                href="#skills"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+              >
+                Skills
+              </a>
+              <a
+                href="#experience"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+              >
+                Experience
+              </a>
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors"
+              >
+                Contact
+              </a>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="text-center animate-on-scroll">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 text-neutral-900 dark:text-neutral-50">
+            Daniel Tay
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <h2 className="text-xl sm:text-2xl mb-6 text-neutral-700 dark:text-neutral-300 font-medium">
+            Applied Computing (FinTech) Undergraduate
+          </h2>
+          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+            Interested in backend systems, data engineering, and financial systems.
+            Seeking software engineering and data engineering internships.
           </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center px-6 py-3 bg-neutral-900 dark:bg-neutral-50 text-white dark:text-neutral-900 rounded-md hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-colors font-medium"
+            >
+              View Projects
+            </a>
+            <a
+              href="/resume.pdf"
+              download
+              className="inline-flex items-center justify-center px-6 py-3 border-2 border-neutral-900 dark:border-neutral-50 text-neutral-900 dark:text-neutral-50 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors font-medium"
+            >
+              <Download size={18} className="mr-2" />
+              Download Resume
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div ref={aboutRef} className={aboutVisible ? "animate-on-scroll" : "opacity-0"}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-neutral-900 dark:text-neutral-50">About Me</h2>
+          <div className="space-y-4 text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <p>
+              I am currently studying <strong className="text-neutral-900 dark:text-neutral-50">BSc (Hons) Applied Computing (FinTech)</strong> at SIT (Singapore Institute of Technology).
+              With a background in logistics and operations management, I have developed strong analytical and problem-solving skills
+              that I apply to software development and data engineering.
+            </p>
+            <p>
+              My primary interests lie in <strong className="text-neutral-900 dark:text-neutral-50">backend systems</strong>, 
+              {" "}<strong className="text-neutral-900 dark:text-neutral-50">data pipelines</strong>, and{" "}
+              <strong className="text-neutral-900 dark:text-neutral-50">infrastructure reliability</strong>. I enjoy building
+              robust systems that handle data efficiently and reliably, with a particular focus on financial technology applications.
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto bg-neutral-50 dark:bg-neutral-900">
+        <div ref={projectsRef} className={projectsVisible ? "animate-on-scroll" : "opacity-0"}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-neutral-900 dark:text-neutral-50">Projects</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {projects.map((project) => (
+              <div
+                key={project.title}
+                className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6 hover:shadow-lg transition-shadow"
+              >
+                <h3 className="text-xl font-semibold mb-3 text-neutral-900 dark:text-neutral-50">{project.title}</h3>
+                <p className="text-neutral-600 dark:text-neutral-400 mb-4 leading-relaxed">{project.description}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-sm rounded-md"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-4">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors text-sm font-medium"
+                    >
+                      <Github size={16} className="mr-2" />
+                      GitHub
+                    </a>
+                  )}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-50 transition-colors text-sm font-medium"
+                    >
+                      <ExternalLink size={16} className="mr-2" />
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div ref={skillsRef} className={skillsVisible ? "animate-on-scroll" : "opacity-0"}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-neutral-900 dark:text-neutral-50">Skills</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {skillCategories.map((category) => (
+              <div key={category.category}>
+                <h3 className="text-lg font-semibold mb-4 text-neutral-900 dark:text-neutral-50">{category.category}</h3>
+                <ul className="space-y-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className="text-neutral-600 dark:text-neutral-400">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto bg-neutral-50 dark:bg-neutral-900">
+        <div ref={experienceRef} className={experienceVisible ? "animate-on-scroll" : "opacity-0"}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-neutral-900 dark:text-neutral-50">Experience</h2>
+          <div className="space-y-8">
+            {experiences.map((exp) => (
+              <div
+                key={`${exp.company}-${exp.period}`}
+                className="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg p-6"
+              >
+                <div className="mb-4">
+                  <h3 className="text-xl font-semibold text-neutral-900 dark:text-neutral-50">{exp.title}</h3>
+                  <p className="text-neutral-700 dark:text-neutral-300 font-medium">{exp.company}</p>
+                  <p className="text-sm text-neutral-500 dark:text-neutral-500 mt-1">{exp.period}</p>
+                </div>
+                <ul className="space-y-2">
+                  {exp.responsibilities.map((responsibility, idx) => (
+                    <li key={idx} className="text-neutral-600 dark:text-neutral-400 flex items-start">
+                      <span className="mr-2 text-neutral-400">•</span>
+                      <span>{responsibility}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div ref={contactRef} className={`text-center ${contactVisible ? "animate-on-scroll" : "opacity-0"}`}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-neutral-900 dark:text-neutral-50">Contact</h2>
+          <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-8">
+            Interested in connecting? Feel free to reach out via email or connect on LinkedIn.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <a
+              href="mailto:your.email@example.com"
+              className="inline-flex items-center px-6 py-3 border-2 border-neutral-900 dark:border-neutral-50 text-neutral-900 dark:text-neutral-50 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors font-medium"
+            >
+              <Mail size={18} className="mr-2" />
+              Email
+            </a>
+            <a
+              href="https://github.com/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 border-2 border-neutral-900 dark:border-neutral-50 text-neutral-900 dark:text-neutral-50 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors font-medium"
+            >
+              <Github size={18} className="mr-2" />
+              GitHub
+            </a>
+            <a
+              href="https://linkedin.com/in/yourusername"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center px-6 py-3 border-2 border-neutral-900 dark:border-neutral-50 text-neutral-900 dark:text-neutral-50 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors font-medium"
+            >
+              <Linkedin size={18} className="mr-2" />
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-200 dark:border-neutral-800 py-8 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto text-center text-neutral-600 dark:text-neutral-400 text-sm">
+          <p>&copy; {new Date().getFullYear()} Daniel Tay. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
